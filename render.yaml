@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tomato-live
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: ENABLE_EVAL_ENDPOINTS
+        value: "true"
+      - key: OFFER_TIMEOUT_SECONDS
+        value: "30"
+      - key: RIDER_OFFLINE_SECONDS
+        value: "60"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: SQLITE_PATH
+        value: /tmp/tomato.db
